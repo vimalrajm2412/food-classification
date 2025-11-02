@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Food Classifier 🍽️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>🍱 Smart Food Classifier</h1>
+    <p class="subtitle">Upload your meal and estimate nutrition instantly!</p>
+
+    <!-- Upload Section -->
+    <div class="card">
+      <input type="file" id="imageInput" accept="image/*">
+      <img id="preview" class="preview hidden" alt="Preview">
+      <button onclick="detectFood()">🔍 Detect Food</button>
+    </div>
+
+    <!-- Detected Foods -->
+    <div id="foodSection" class="card hidden">
+      <h2>Detected Foods</h2>
+      <ul id="foodList"></ul>
+      <input type="text" id="extraFood" placeholder="Add extra food item">
+      <button onclick="addExtraFood()">➕ Add Food</button>
+    </div>
+
+    <!-- Weight Estimation -->
+    <div id="weightModeSection" class="card hidden">
+      <h2>Weight Estimation</h2>
+      <p>Select estimation method:</p>
+      <button onclick="estimateWeight('auto')">📷 Estimate from Image</button>
+      <button onclick="estimateWeight('manual')">✍️ Enter Manually</button>
+    </div>
+
+    <!-- Weight Input Section -->
+    <div id="weightSection" class="card hidden">
+      <h2>Enter / Verify Weights (grams)</h2>
+      <div id="weightInputs"></div>
+      <button onclick="calculateNutrition()">⚡ Calculate Nutrition</button>
+    </div>
+
+    <!-- Nutrition Output -->
+    <div id="nutritionSection" class="card hidden">
+      <h2>Nutrition Breakdown</h2>
+      <div id="nutritionOutput"></div>
+    </div>
+
+    <div id="loading" class="loading hidden">⏳ Processing...</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
